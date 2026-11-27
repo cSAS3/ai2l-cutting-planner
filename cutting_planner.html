@@ -1,0 +1,130 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 cSAS3
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>材料取り計画 | AI2L 2.0</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;color:#172d3e;background:#f2f6f7;line-height:1.6}main{max-width:1050px;margin:auto;padding:24px}header{margin-bottom:22px}h1{font-size:clamp(25px,4vw,36px);margin:5px 0}h2{font-size:20px;margin:0 0 12px}p{margin:8px 0}.eyebrow{font-size:13px;font-weight:700;letter-spacing:.1em;color:#167569}section{background:white;border:1px solid #d7e0e3;border-radius:12px;padding:20px;margin:14px 0}.inputs{display:grid;grid-template-columns:1fr 1fr;gap:18px}label{display:block;font-weight:650}textarea,input{font:inherit;border:1px solid #94a7b1;border-radius:6px;padding:8px;background:#fcfefe;width:100%;color:inherit}textarea{height:126px;resize:vertical;font-family:monospace}.help,small{font-size:13px;color:#4b616f}.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}button{font:inherit;font-weight:600;padding:9px 14px;border-radius:6px;border:1px solid #9eb0b8;background:white;color:#173e4f;cursor:pointer}button.primary{background:#116c63;color:white;border-color:#116c63}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #f2a73d}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}.metric{padding:12px;background:#eef5f4;border-radius:8px}.metric strong{font-size:clamp(19px,3vw,29px);display:block;color:#116c63;font-variant-numeric:tabular-nums}.notice{background:#f2f7fb;padding:10px 12px;border-left:4px solid #50788f;margin:12px 0}.error{background:#fff0ee;color:#982b1f;padding:10px}.planrow{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:center;margin:12px 0}.bar{height:30px;display:flex;border:1px solid #abb9c1;border-radius:4px;overflow:hidden;background:#e2e6e9}.piece{font-size:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;color:#122934;border-right:1px solid #f8f9fa}.kerf{background:#394e5a}.legend{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0;font-size:13px}.swatch{width:13px;height:13px;border:1px solid #87959b;display:inline-block;vertical-align:middle;margin-right:4px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:8px;border-bottom:1px solid #e1e8eb;text-align:left;white-space:nowrap}th{background:#f3f7f8}.status{color:#116c63;font-weight:650}.planlabel{font-size:13px}.note{font-size:13px;color:#4b616f}footer{font-size:12px;color:#4b616f;margin:20px 0} @media(max-width:650px){main{padding:12px}section{padding:14px}.inputs{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.planrow{grid-template-columns:1fr;gap:3px}.bar{height:24px}.piece{font-size:10px}}
+</style></head><body><main><header><div class="eyebrow">AI TO LEARN 2.0 / 実践 01</div><h1>材料取り計画を最適化する</h1><p>必要な部材の長さと個数、購入できる原材の長さと価格を指定すると、購入費用が最小となる切断計画を求めます。</p><small>単一HTML・外部ライブラリなし・通信なし（このページの計算のみ）</small><p><a href="cutting_planner.html" download="cutting_planner.html">HTMLを保存してオフラインで使う</a></p></header><section><h2>1. 入力条件</h2><div class="inputs"><div><label for="parts">必要な部材（長さ mm, 個数）</label><textarea id="parts" spellcheck="false">770,25
+720,25
+590,25
+490,25</textarea><small>1行につき1種類。半角カンマで区切る。</small></div><div><label for="stocks">購入できる原材（長さ mm, 価格 円）</label><textarea id="stocks" spellcheck="false">2000,1000</textarea><small>原材の在庫は無制限と仮定。最大3種類。</small></div></div><label for="kerf" style="margin-top:14px">部材1個あたりの切断損失（mm）</label><input id="kerf" type="number" min="0" max="100" step="1" value="3" style="max-width:150px"><div class="controls"><button id="run" class="primary">最小費用を計算</button><button id="base">例A：2 m材のみ</button><button id="mix">例B：3 m材 1,400円を追加</button><button id="expensive">例C：3 m材 1,700円</button></div><p class="help">上限：部材6種類、合計200個、状態数60万、切断パターン3,000、状態数×パターン数6,500万。超過時は計算せず停止。</p><div id="error" role="alert" hidden class="error"></div></section><section id="results" hidden aria-live="polite"><h2>2. 計算結果</h2><div id="metrics" class="metrics"></div><div id="baseline" class="notice"></div><p id="details" class="status"></p><h2 style="margin-top:20px">3. 切断計画（同じパターンを集約）</h2><div id="legend" class="legend"></div><div id="bars"></div><div class="scroll"><table><thead><tr><th>原材</th><th>切り出す部材（mm）</th><th>原材本数</th><th>残り / 本</th></tr></thead><tbody id="patterns"></tbody></table></div><div class="controls"><button id="download">原材1本ごとの計画 CSV を保存</button></div></section><section><h2>計算の前提</h2><p>部材ごとに指定の切断損失を差し引き、要求個数を過不足なく作る。端部のトリミング、材料の欠陥、固定・加工順・送料・在庫上限は未考慮。原材1本の切断パターンを列挙し、残りの要求個数に対する動的計画法で最小購入費を求めます。</p><p>教育・計画検討用です。実加工では機材の仕様、端材の再利用条件、寸法公差を別途確認してください。</p></section><footer>AI2L 2.0 実践教材 / サンプルの価格・注文は架空です。</footer></main><script>
+/* CORE_START */
+/* Exact finite-state cutting stock solver. All lengths in mm, costs in integer yen. */
+const Cutting = (() => {
+  const LIMIT={states:600000, patterns:3000, work:65000000, pieces:200};
+  function validate(parts,stocks,kerf){
+    const integer=(n,lo,hi)=>Number.isSafeInteger(n)&&n>=lo&&n<=hi;
+    if(!Array.isArray(parts)||parts.length<1||parts.length>6||!Array.isArray(stocks)||stocks.length<1||stocks.length>3)throw Error('部材1〜6種類、原材1〜3種類を指定してください。');
+    if(!integer(kerf,0,100))throw Error('切断損失は0〜100 mmの整数。');
+    if(parts.some(p=>!integer(p.length,1,100000)||!integer(p.count,1,LIMIT.pieces)))throw Error('部材長と個数は正の整数（長さ100000 mm以下、個数200以下）。');
+    if(stocks.some(s=>!integer(s.length,1,100000)||!integer(s.cost,1,10000000)))throw Error('原材長と価格は正の整数。');
+    if(new Set(parts.map(p=>p.length)).size!==parts.length)throw Error('同じ長さの部材は個数をまとめてください。');
+    if(new Set(stocks.map(s=>s.length)).size!==stocks.length)throw Error('同じ長さの原材は安い方だけ指定してください。');
+    if(parts.reduce((a,p)=>a+p.count,0)>LIMIT.pieces)throw Error('合計200個以下にしてください。');
+    if(parts.some(p=>!stocks.some(s=>p.length+kerf<=s.length)))throw Error('どの原材にも収まらない部材があります。');
+    const states=parts.reduce((a,p)=>a*(p.count+1),1);
+    if(states>LIMIT.states)throw Error('状態数上限を超えました。部材種類や個数を減らしてください。');
+    return states;
+  }
+  function solve(parts,stocks,kerf){
+    const states=validate(parts,stocks,kerf), m=parts.length;
+    const strides=parts.map((_,i)=>parts.slice(0,i).reduce((a,p)=>a*(p.count+1),1));
+    const effective=parts.map(p=>p.length+kerf), patterns=[];
+    stocks.forEach((s,si)=>{
+      function enumerate(i,rem,q){
+        if(i===m){if(q.some(Boolean)){
+          patterns.push({si,q:[...q],offset:q.reduce((a,v,j)=>a+v*strides[j],0),used:s.length-rem});
+          if(patterns.length>LIMIT.patterns)throw Error('切断パターン数上限を超えました。');
+        }return;}
+        for(let k=0;k<=Math.min(parts[i].count,Math.floor(rem/effective[i]));k++){q[i]=k;enumerate(i+1,rem-k*effective[i],q);}
+      }
+      enumerate(0,s.length,Array(m).fill(0));
+    });
+    if(states*patterns.length>LIMIT.work)throw Error('計算量上限を超えました。部材種類や個数を減らしてください。');
+    // State index is a mixed-radix encoding of the remaining demand.
+    // Every nonempty feasible pattern reduces the index; bottom-up DP is exact.
+    const cost=new Float64Array(states);cost.fill(Infinity);cost[0]=0;
+    const choice=new Int32Array(states);choice.fill(-1);
+    const count=Array(m).fill(0), anchored=parts.map((_,i)=>patterns.map((p,j)=>p.q[i]?j:-1).filter(j=>j>=0));
+    for(let id=1;id<states;id++){
+      for(let i=0;i<m;i++)count[i]=Math.floor(id/strides[i])%(parts[i].count+1);
+      const anchor=count.findIndex(Boolean);
+      for(const j of anchored[anchor]){
+        const p=patterns[j];if(!p.q.every((v,i)=>v<=count[i]))continue;
+        const v=cost[id-p.offset]+stocks[p.si].cost;
+        if(v<cost[id]){cost[id]=v;choice[id]=j;}
+      }
+    }
+    if(!Number.isFinite(cost[states-1]))throw Error('実行可能解なし。');
+    const plan=[];for(let id=states-1;id>0;){const p=patterns[choice[id]];plan.push({si:p.si,q:[...p.q]});id-=p.offset;}
+    const checked=verify(parts,stocks,kerf,plan);
+    if(checked.cost!==cost[states-1])throw Error('内部検証：費用が不一致。');
+    return {plan, ...checked,states,patterns:patterns.length};
+  }
+  function verify(parts,stocks,kerf,plan){
+    const produced=Array(parts.length).fill(0);let cost=0,totalLength=0,kerfLoss=0,offcut=0;
+    for(const p of plan){
+      const s=stocks[p.si];if(!s||p.q.length!==parts.length||!p.q.every(n=>Number.isInteger(n)&&n>=0)||!p.q.some(Boolean))throw Error('不正な切断計画。');
+      let used=0;for(let i=0;i<parts.length;i++){produced[i]+=p.q[i];used+=(parts[i].length+kerf)*p.q[i];kerfLoss+=kerf*p.q[i];}
+      if(used>s.length)throw Error('原材長を超えた計画。');
+      totalLength+=s.length;cost+=s.cost;offcut+=s.length-used;
+    }
+    if(!produced.every((n,i)=>n===parts[i].count))throw Error('要求個数と不一致。');
+    return {cost, totalLength, kerfLoss, offcut, count:plan.length, produced};
+  }
+  function ffd(parts,stock,kerf){
+    validate(parts,[stock],kerf);
+    const bins=[];
+    for(const {p,i} of parts.map((p,i)=>({p,i})).sort((a,b)=>b.p.length-a.p.length)){
+      for(let n=0;n<p.count;n++){
+        const size=p.length+kerf;let b=bins.find(b=>b.rem>=size);
+        if(!b){b={si:0,q:Array(parts.length).fill(0),rem:stock.length};bins.push(b);}
+        b.q[i]++;b.rem-=size;
+      }
+    }
+    const plan=bins.map(({si,q})=>({si,q}));return {plan,...verify(parts,[stock],kerf,plan)};
+  }
+  return {solve,verify,ffd,LIMIT};
+})();
+if(typeof module!=='undefined')module.exports=Cutting;
+
+/* CORE_END */
+const $=id=>document.getElementById(id), palette=['#8eb9d5','#a4cbb7','#f1c47e','#c4b5dd','#e8a5a1','#a9c3c7']; let current=null;
+function parse(text,second){return text.trim().split(/\r?\n/).filter(x=>x.trim()).map(line=>{const a=line.split(',').map(x=>x.trim());if(a.length!==2||a.some(x=>!/^\d+$/.test(x)))throw Error('各行は半角整数2つをカンマで区切ってください。');return {length:Number(a[0]),[second]:Number(a[1])};});}
+function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
+const fmt=n=>n.toLocaleString('ja-JP');
+function run(){current=null;$('error').hidden=true;$('results').hidden=true;try{
+ const parts=parse($('parts').value,'count'),stocks=parse($('stocks').value,'cost'),kerf=Number($('kerf').value);if($('kerf').value.trim()==='')throw Error('切断損失を入力してください。');const r=Cutting.solve(parts,stocks,kerf);current={parts,stocks,kerf,r};
+ $('metrics').replaceChildren();for(const [label,value] of [['購入費',fmt(r.cost)+' 円'],['原材本数',fmt(r.count)+' 本'],['残り長さ',fmt(r.offcut)+' mm'],['切断損失',fmt(r.kerfLoss)+' mm']]){let m=el('div',undefined,'metric');m.append(el('small',label),el('strong',value));$('metrics').append(m);}
+ const required=parts.reduce((a,p)=>a+(p.length+kerf)*p.count,0);const base=stocks[0];let comparison='';if(parts.every(p=>p.length+kerf<=base.length)){const f=Cutting.ffd(parts,base,kerf);comparison=`比較：最初の原材（${fmt(base.length)} mm）のみで First Fit Decreasing を使うと ${f.count} 本・${fmt(f.cost)} 円。今回の計画との差 ${fmt(f.cost-r.cost)} 円。`;}
+ if(stocks.length===1)comparison+=` 長さから求めた必要本数の下限：${Math.ceil(required/base.length)} 本。`;
+ $('baseline').textContent=comparison||'比較用の最初の原材だけでは全種類の部材を切り出せません。';$('details').textContent=`検証：要求個数と原材長の制約をすべて満たす。状態数 ${fmt(r.states)} ／ パターン数 ${fmt(r.patterns)}。`;
+ const groups=new Map();for(const p of r.plan){let k=p.si+':'+p.q.join(',');if(groups.has(k))groups.get(k).n++;else groups.set(k,{...p,n:1});}
+ $('legend').replaceChildren();parts.forEach((p,i)=>{let d=el('span');let sw=el('i',undefined,'swatch');sw.style.background=palette[i];d.append(sw,document.createTextNode(p.length+' mm'));$('legend').append(d);});$('legend').append(el('span','濃色：切断損失 ／ 灰色：残り'));
+ $('bars').replaceChildren();$('patterns').replaceChildren();const max=Math.max(...stocks.map(s=>s.length));for(const p of groups.values()){const s=stocks[p.si],used=p.q.reduce((a,n,i)=>a+n*(parts[i].length+kerf),0);let row=el('div',undefined,'planrow'),label=el('div',`${s.length} mm × ${p.n} 本`,'planlabel'),bar=el('div',undefined,'bar');bar.style.width=(100*s.length/max)+'%';p.q.forEach((n,i)=>{for(let j=0;j<n;j++){let cell=el('div',parts[i].length,'piece');cell.style.background=palette[i];cell.style.width=100*parts[i].length/s.length+'%';cell.title=parts[i].length+' mm';bar.append(cell);if(kerf){let k=el('div',undefined,'kerf');k.style.width=100*kerf/s.length+'%';bar.append(k);}}});bar.title=`原材 ${s.length} mm、残り ${s.length-used} mm`;row.append(label,bar);$('bars').append(row);let tr=el('tr');[s.length+' mm',p.q.map((n,i)=>n?`${parts[i].length}×${n}`:'').filter(Boolean).join(' + '),p.n,s.length-used+' mm'].forEach(v=>tr.append(el('td',v)));$('patterns').append(tr);}
+ $('results').hidden=false;
+ }catch(e){$('error').textContent=e.message;$('error').hidden=false;}}
+function example(price){$('parts').value='770,25\n720,25\n590,25\n490,25';$('stocks').value='2000,1000'+(price?'\n3000,'+price:'');$('kerf').value=3;run();}
+$('run').addEventListener('click',run);$('base').addEventListener('click',()=>example(0));$('mix').addEventListener('click',()=>example(1400));$('expensive').addEventListener('click',()=>example(1700));for(const id of ['parts','stocks','kerf'])$(id).addEventListener('input',()=>{current=null;$('results').hidden=true;$('error').hidden=true;});
+$('download').addEventListener('click',()=>{if(!current)return;const {parts,stocks,kerf,r}=current;const rows=[['stock_no','stock_mm','price_yen',...parts.map(p=>'n_'+p.length+'mm'),'kerf_mm','offcut_mm']];r.plan.forEach((p,i)=>{const s=stocks[p.si],loss=p.q.reduce((a,b)=>a+b,0)*kerf,used=p.q.reduce((a,n,j)=>a+n*parts[j].length,loss);rows.push([i+1,s.length,s.cost,...p.q,loss,s.length-used]);});const blob=new Blob(['\ufeff'+rows.map(x=>x.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});const a=el('a');a.href=URL.createObjectURL(blob);a.download='cutting_plan.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);});run();
+</script></body></html>
