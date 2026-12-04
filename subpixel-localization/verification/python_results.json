@@ -1,0 +1,72 @@
+{
+  "seed": 20261203,
+  "n_per_condition": 200,
+  "cases": [
+    [
+      "baseline",
+      0.9,
+      3000,
+      10,
+      0,
+      0
+    ],
+    [
+      "few_photons",
+      0.9,
+      100,
+      10,
+      0,
+      0
+    ],
+    [
+      "high_background",
+      0.9,
+      3000,
+      150,
+      0,
+      0
+    ],
+    [
+      "bright",
+      0.9,
+      30000,
+      10,
+      0,
+      0
+    ],
+    [
+      "narrow",
+      0.15,
+      3000,
+      10,
+      0,
+      0
+    ],
+    [
+      "gradient",
+      0.9,
+      3000,
+      50,
+      7,
+      0
+    ],
+    [
+      "neighbor",
+      0.9,
+      3000,
+      10,
+      0,
+      0.2
+    ]
+  ],
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "checks": "9 quadrature comparisons, 21 center recovery, 21 mirror comparisons, 3 exact parabolas, PNG roundtrip, 60 frame recalculation, paired difference passed",
+  "video_rmse": {
+    "Peak": 0.28284271247461906,
+    "Centroid": 0.020743849011545582,
+    "Parabola": 0.05163458549490817,
+    "Gaussian": 0.02177456290696189
+  }
+}
