@@ -1,0 +1,19 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+クリエイティブ・コモンズ 表示 4.0 国際
+
+Copyright (c) 2026 Seine A. Shintani（新谷正嶺）
+
+「集団のゆらぎ実験室」のうち、著者による説明文（README・HTML教材の文章・対応するQiita記事の文章）、オリジナル図・GIF（figures/）、教材用の合成データ（data/）は、Creative Commons Attribution 4.0 International License の下で提供します。
+
+Official license / ライセンス全文
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+利用条件の説明
+https://creativecommons.org/licenses/by/4.0/deed.ja
+
+著作者・出典の表示例
+Seine A. Shintani（新谷正嶺）, 2026「集団のゆらぎ実験室」, CC BY 4.0
+https://csas3.github.io/ai2l-cutting-planner/collective-correlation/
+https://creativecommons.org/licenses/by/4.0/
+
+改変した場合は、改変した旨を併記してください。
