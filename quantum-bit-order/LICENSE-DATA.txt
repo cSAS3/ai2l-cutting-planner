@@ -1,0 +1,10 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+© 2026 Seine A. Shintani（新谷正嶺）
+
+範囲　data/demo_counts.csv、verification/demo_correct.json、verification/demo_wrong.json、figures/ の4枚のPNGと1点のGIF。
+利用条件 https://creativecommons.org/licenses/by/4.0/
+正式な利用条件 https://creativecommons.org/licenses/by/4.0/legalcode
+
+表示例　Seine A. Shintani（新谷正嶺、2026）『量子ビット順序チェッカー』、CC BY 4.0。著者作成のデータ・画像に変更を加えた場合はその内容を示し、教材の出典とライセンスへリンクしてください。
+第三者のソフトウエア、引用文献、フォントには各権利者が定めた条件が適用されます。
+

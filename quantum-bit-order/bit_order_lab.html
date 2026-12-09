@@ -1,0 +1,72 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>量子ビット順序チェッカー</title><style>
+:root{color-scheme:light;--ink:#173044;--muted:#526979;--line:#d6e2e8;--teal:#107c73;--orange:#ba602e;--bg:#f3f7f8}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:28px 18px 45px}h1{font-size:clamp(24px,4vw,36px);line-height:1.3;margin:8px 0}h2{font-size:20px;margin:0 0 10px}p{margin:8px 0}small,.muted{color:var(--muted)}.tag{font-size:13px;letter-spacing:.08em;color:var(--teal);font-weight:700}.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:16px}label{display:block;font-weight:650;margin:10px 0 4px}textarea,input,select,button{font:inherit;color:inherit}textarea,input,select{width:100%;border:1px solid #99aeb9;border-radius:7px;padding:9px;background:white}textarea{height:150px;font-family:ui-monospace,monospace;resize:vertical}button{border:1px solid #95a9b4;background:white;padding:8px 12px;border-radius:7px;cursor:pointer;font-weight:650}button.primary{background:var(--teal);color:white;border-color:var(--teal)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #e6ad69;outline-offset:2px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}td:first-child,th:first-child{text-align:left}.bars{display:grid;gap:8px}.bartrack{height:10px;background:#edf2f4;border-radius:3px;overflow:hidden}.bar{height:10px;background:var(--teal)}.wrong{background:var(--orange)}.row{display:grid;grid-template-columns:45px 1fr 65px;gap:8px;align-items:center;font-size:14px;font-variant-numeric:tabular-nums}.warn{color:#a23b22;font-weight:650}.diagram{width:100%;height:auto;display:block}.stat{font-size:24px;font-weight:700}.split{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.split>div{flex:1;min-width:120px}details{margin-top:12px}pre{overflow:auto;max-height:260px;font-size:13px}footer{margin-top:20px;font-size:13px;color:var(--muted)}@media(max-width:670px){.grid{grid-template-columns:1fr;gap:0}main{padding:16px 10px}.panel{padding:13px}td,th{padding:6px}}
+</style></head><body><main><div class="tag">QISKIT / MEASUREMENT AUDIT</div><h1>量子ビット順序チェッカー</h1><p>測定文字列を、回路の古典ビットへの対応に沿って読み直す。量子回路を実行しない、オフラインの集計・検算用ツールです。</p><section class="panel"><h2>1. 入力と測定先を指定する</h2><p class="muted">対象：1〜12ビット、単一古典レジスタ、全ビットを一対一に測定した counts。複数レジスタ・16進数・途中測定は対象外。</p><div class="grid"><div><label for="counts">counts CSV（先頭の0を残す）</label><textarea id="counts" spellcheck="false">bitstring,count
+001,500
+011,300
+100,100
+110,50
+000,50</textarea><label for="file">CSVファイルを選ぶ（ローカル読込）</label><input id="file" type="file" accept=".csv,text/csv"></div><div><label for="mapping">測定先 m[q]（q0から順に c の番号）</label><input id="mapping" value="0,1,2" spellcheck="false"><label for="order">文字列の左右の規約</label><select id="order"><option value="msb">Qiskit標準の表示：左 c[n−1] … 右 c0</option><option value="lsb">逆順で出力したデータ：左 c0 … 右 c[n−1]</option></select><div class="actions"><button id="identity">恒等対応</button><button id="perm">3ビット入替例 2,0,1</button></div><p class="muted">文字列を逆に読むだけでは、任意の測定先の入れ替えに対応できません。回路・メタデータから指定してください。</p></div></div><div class="actions"><button id="run" class="primary">集計する</button><button id="reset">例題を復元</button><button id="export" disabled>結果JSONを保存</button></div><p id="error" class="warn" role="alert"></p></section>
+<section id="result" class="panel" aria-live="polite"><h2>2. 一つのビット列の対応を見る</h2><div class="split"><div><label for="sample">観測文字列</label><select id="sample"></select></div><div><small>q0 から順の値（数値表現ではない）</small><div id="decoded" class="stat"></div></div></div><svg id="mapviz" class="diagram" role="img" aria-label="量子ビットと古典ビットの対応図"></svg><h2>3. 励起率 P(1) と逆読みの比較</h2><p class="muted">緑：指定した対応　橙：文字列の左右を取り違えた場合（測定先の対応は同一）。入力で指定した規約が正しいという前提です。</p><div id="bars" class="bars"></div><div class="tablewrap"><table><thead><tr><th>量子ビット</th><th>指定 P(1)</th><th>逆読み P(1)</th><th>指定 ⟨Z⟩</th><th>逆読み ⟨Z⟩</th></tr></thead><tbody id="marginals"></tbody></table></div><h2 style="margin-top:20px">4. 1の個数は変わらない</h2><p>全ショット数：<strong id="shots"></strong>。ビット置換は1の個数を保存するので、これだけでは取り違えを検出できません。</p><div class="tablewrap"><table><thead><tr><th>1の個数</th><th>指定</th><th>逆読み</th></tr></thead><tbody id="weight"></tbody></table></div><details><summary>ペアの同時励起率 P(11) を見る</summary><div class="tablewrap"><table><thead><tr><th>ペア</th><th>指定</th><th>逆読み</th></tr></thead><tbody id="pairs"></tbody></table></div></details></section>
+<section class="panel"><h2>5. 既知の状態から測定先を検算する</h2><p>理想シミュレータで、q0, q1, … に1つずつ X ゲートを置いたときの、唯一の測定文字列を並べます。実機のノイズ入り結果を自動判定する機能ではありません。</p><label for="probes">q0から順に、1行1文字列</label><textarea id="probes" style="height:95px">100
+001
+010</textarea><div class="actions"><button id="infer">測定先を検算</button><button id="apply" disabled>入力に反映</button></div><p id="probeout" aria-live="polite"></p></section><footer>例題の counts は合成データです。実機には接続しません。CSVはこのブラウザ内で処理され、外部には送信されません。測定先・論理ビット・物理ビット・レジスタ名は実験台帳に保存してください。</footer></main><script>
+'use strict';
+const $=id=>document.getElementById(id), MAX=Number.MAX_SAFE_INTEGER;
+const EXAMPLE='bitstring,count\n001,500\n011,300\n100,100\n110,50\n000,50';
+let result=null, inferred=null;
+let fileRevision=0;
+function parseCounts(text){let lines=text.trim().split(/\r?\n/);if(lines.shift()?.trim()!=='bitstring,count')throw Error('ヘッダーは bitstring,count にしてください');let counts=new Map(),n=null,total=0;for(let line of lines){if(!line.trim())continue;let parts=line.split(',').map(x=>x.trim());if(parts.length!==2)throw Error('2列のCSV（引用符なし）が必要です');let [s,k]=parts;if(!/^[01]{1,12}$/.test(s)||!/^\d+$/.test(k))throw Error('ビット列（1〜12桁）と非負整数の回数を入力してください');if(n===null)n=s.length;if(s.length!==n)throw Error('ビット列の桁数が異なります');if(counts.has(s))throw Error('重複ビット列があります');let c=Number(k);if(!Number.isSafeInteger(c)||c>MAX-total)throw Error('整数の上限を超えています');total+=c;counts.set(s,c)}if(!total)throw Error('総ショット数は正の整数にしてください');return {counts,n,total}}
+function mapping(text,n){let parts=text.split(',').map(x=>x.trim());if(parts.length!==n||parts.some(x=>!/^\d+$/.test(x)))throw Error('測定先を全ビット分入力してください');let m=parts.map(Number);if(new Set(m).size!==n||m.some(x=>x<0||x>=n))throw Error('測定先は0〜n−1の重複のない並びにしてください');return m}
+function decode(s,m,order){return m.map(c=>Number(s[order==='msb'?s.length-1-c:c]))}
+function analyze(data,m,order){let {counts,n,total}=data, one=Array(n).fill(0),weight=Array(n+1).fill(0),pairs={};for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)pairs[`q${i},q${j}`]=0;for(let [s,k] of counts){let b=decode(s,m,order);b.forEach((v,i)=>one[i]+=v*k);weight[b.reduce((a,c)=>a+c,0)]+=k;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)pairs[`q${i},q${j}`]+=b[i]*b[j]*k}return {n,shots:total,mapping:m,order,one_counts:one,p1:one.map(x=>x/total),z:one.map(x=>1-2*x/total),pair_counts:pairs,p11:Object.fromEntries(Object.entries(pairs).map(([k,v])=>[k,v/total])),weight_counts:weight}}
+function tr(parent,values){let row=document.createElement('tr');for(let value of values){let td=document.createElement('td');td.textContent=value;row.append(td)}parent.append(row)}
+function svgEl(tag,attrs,txt){let el=document.createElementNS('http://www.w3.org/2000/svg',tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));if(txt!==undefined)el.textContent=txt;return el}
+function draw(){if(!result)return;let {correct:a}=result,s=$('sample').value,b=decode(s,a.mapping,a.order),n=a.n; $('decoded').textContent=b.map((v,i)=>`q${i}=${v}`).join('  ');let svg=$('mapviz'),h=65+n*42;svg.replaceChildren();svg.setAttribute('viewBox',`0 0 360 ${h}`);const text=(x,y,t,col='#173044',size=12)=>svg.append(svgEl('text',{x,y,fill:col,'font-size':size,'text-anchor':'middle','dominant-baseline':'middle'},t));text(52,20,'論理ビット');text(303,20,'文字列の位置');for(let i=0;i<n;i++){let leftY=46+42*i,c=a.mapping[i],j=a.order==='msb'?n-1-c:c,rightY=46+42*j,col=b[i]?'#107c73':'#aabac5';svg.append(svgEl('path',{d:`M92 ${leftY} C160 ${leftY},200 ${rightY},260 ${rightY}`,stroke:col,'stroke-width':b[i]?3:1.5,fill:'none'}));text(52,leftY,`q${i} = ${b[i]}`,b[i]?'#107c73':'#173044',13)}for(let j=0;j<n;j++){let y=46+42*j,c=a.order==='msb'?n-1-j:j;svg.append(svgEl('rect',{x:260,y:y-14,width:86,height:28,rx:5,fill:s[j]==='1'?'#dcefe9':'#eef3f6'}));text(303,y,`c${c} : ${s[j]}`,'#173044',13)}}
+const pct=x=>(100*x).toFixed(1)+'%';
+function run(){if($('run').disabled)return;result=null;$('export').disabled=true;$('result').hidden=true;$('error').textContent='';try{let data=parseCounts($('counts').value),m=mapping($('mapping').value,data.n),order=$('order').value;let a=analyze(data,m,order),b=analyze(data,m,order==='msb'?'lsb':'msb');result={correct:a,reversed:b};$('sample').replaceChildren();for(let s of data.counts.keys()){let o=document.createElement('option');o.value=s;o.textContent=s;$('sample').append(o)}$('shots').textContent=a.shots.toLocaleString('ja-JP');for(let id of ['bars','marginals','weight','pairs'])$(id).replaceChildren();for(let i=0;i<a.n;i++){for(let [p,c] of [[a.p1[i],'bar'],[b.p1[i],'bar wrong']]){let row=document.createElement('div');row.className='row';let label=document.createElement('span');label.textContent=c==='bar'?`q${i}`:'逆';let track=document.createElement('div');track.className='bartrack';let bar=document.createElement('div');bar.className=c;bar.style.width=(100*p)+'%';track.append(bar);let v=document.createElement('span');v.textContent=pct(p);row.append(label,track,v);$('bars').append(row)}tr($('marginals'),[`q${i}`,pct(a.p1[i]),pct(b.p1[i]),a.z[i].toFixed(3),b.z[i].toFixed(3)])}a.weight_counts.forEach((v,i)=>tr($('weight'),[i,v,b.weight_counts[i]]));for(let k of Object.keys(a.p11))tr($('pairs'),[k,pct(a.p11[k]),pct(b.p11[k])]);$('result').hidden=false;draw();$('export').disabled=false}catch(e){$('error').textContent=e.message}}
+$('run').onclick=run;$('sample').onchange=draw;$('identity').onclick=()=>{try{$('mapping').value=Array.from({length:parseCounts($('counts').value).n},(_,i)=>i).join(',');run()}catch(e){$('error').textContent=e.message}};$('perm').onclick=()=>{$('mapping').value='2,0,1';run()};$('reset').onclick=()=>{
+    cancelFileRead();
+    $('counts').value=EXAMPLE;
+    $('mapping').value='0,1,2';
+    $('order').value='msb';
+    $('probes').value=$('probes').defaultValue;
+    inferred=null;
+    $('apply').disabled=true;
+    $('probeout').textContent='';
+    run();
+};
+$('export').onclick=()=>{if(!result)return;let url=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='bit_order_audit.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+function invalidate(){result=null;$('export').disabled=true;$('result').hidden=true;$('error').textContent='入力が変更されました。集計してください。'}
+for(let id of ['counts','mapping','order'])$(id).addEventListener('input',()=>{invalidate();if(id==='order'){inferred=null;$('apply').disabled=true;$('probeout').textContent='測定先を再検算してください。'}});
+function cancelFileRead() {
+    fileRevision++;
+    $('file').value='';
+    $('run').disabled=false;
+}
+$('counts').addEventListener('input',cancelFileRead);
+$('file').onchange=async()=>{
+    const input=$('file');
+    const file=input.files[0];
+    if(!file)return;
+    const revision=++fileRevision;
+    invalidate();
+    $('run').disabled=true;
+    try {
+        if(file.size>2e6)throw Error('CSVは2 MB以下にしてください');
+        $('error').textContent='CSVを読み込んでいます。';
+        const csv=await file.text();
+        if(revision!==fileRevision)return;
+        $('counts').value=csv;
+        invalidate();
+    } catch(error) {
+        if(revision!==fileRevision)return;
+        input.value='';
+        $('error').textContent=error.message;
+    } finally {
+        if(revision===fileRevision)$('run').disabled=false;
+    }
+};
+$('probes').oninput=()=>{inferred=null;$('apply').disabled=true;$('probeout').textContent=''};
+$('infer').onclick=()=>{inferred=null;$('apply').disabled=true;try{let rows=$('probes').value.trim().split(/\r?\n/).map(s=>s.trim()),n=rows.length;if(n<1||n>12||rows.some(s=>s.length!==n||!/^[01]+$/.test(s)||s.replace(/0/g,'').length!==1))throw Error('各行は同じ幅のone-hot（1が1個だけ）である必要があります');let m=rows.map(s=>$('order').value==='msb'?n-1-s.indexOf('1'):s.indexOf('1'));mapping(m.join(','),n);inferred=m;$('probeout').textContent='検算された測定先：'+m.join(',');$('apply').disabled=false}catch(e){$('probeout').textContent=e.message}};
+$('apply').onclick=()=>{if(inferred){$('mapping').value=inferred.join(',');run()}};run();
+</script></body></html>
