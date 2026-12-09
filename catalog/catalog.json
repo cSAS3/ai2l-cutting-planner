@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "repository": "cSAS3/ai2l-cutting-planner",
+  "pages_base": "https://csas3.github.io/ai2l-cutting-planner/",
+  "snapshot_commit": "00edb43e0d5fad51d260a920483f9d429260ee48",
+  "snapshot_date": "2026-12-09",
+  "items": [
+    {
+      "id": "cutting-planner",
+      "title": "材料取り計画ツール",
+      "category": "最適化",
+      "description": "部材の長さ・個数・購入価格から切断計画を求める。切断損失を考慮した教材。",
+      "entry": "cutting_planner.html",
+      "route": "cutting_planner.html",
+      "readme": "README.md",
+      "code": null,
+      "kit": null,
+      "license_files": [
+        "LICENSE"
+      ],
+      "license_note": "ルートのREADMEはMITを案内。個別教材の適用範囲は各文書を参照。",
+      "article": "https://qiita.com/Seine_A_Shintani/items/534a7e1a7181bf396387"
+    },
+    {
+      "id": "quantum-bloch",
+      "title": "ブロッホ球実験室",
+      "category": "量子計算",
+      "description": "同じ50対50の測定結果から、位相と測定基底の違いを調べる。",
+      "entry": "quantum-bloch/index.html",
+      "route": "quantum-bloch/",
+      "readme": null,
+      "code": "quantum-bloch/qiskit_demo.py",
+      "kit": null,
+      "license_files": [
+        "LICENSE"
+      ],
+      "license_note": "ルートにMIT許諾文あり。教材固有の説明文・図の適用範囲は個別確認。",
+      "article": "https://qiita.com/Seine_A_Shintani/items/eb7816acdb12bcbb44d3"
+    },
+    {
+      "id": "subpixel-localization",
+      "title": "サブピクセル計測実験室",
+      "category": "画像計測",
+      "description": "0.10 pxの合成変位を4手法で比較。光の広がりやノイズを変えて検証する。",
+      "entry": "subpixel-localization/index.html",
+      "route": "subpixel-localization/",
+      "readme": "subpixel-localization/README.md",
+      "code": "subpixel-localization/code/quick_demo.py",
+      "kit": "subpixel-localization/subpixel-kit.zip",
+      "license_files": [
+        "subpixel-localization/LICENSE-MIT.txt",
+        "subpixel-localization/LICENSE-DATA.txt"
+      ],
+      "license_note": "コード等はMIT、独自合成データ・図・付随結果はCC BY 4.0。READMEの対象範囲を参照。",
+      "article": "https://qiita.com/Seine_A_Shintani/items/7d7902e0fa58faf38992"
+    },
+    {
+      "id": "collective-correlation",
+      "title": "集団のゆらぎ実験室",
+      "category": "統計学",
+      "description": "部品数・相関・位相を変更し、集団のON割合と理論値を比較する。",
+      "entry": "collective-correlation/index.html",
+      "route": "collective-correlation/",
+      "readme": "collective-correlation/README.md",
+      "code": "collective-correlation/code/quickstart.py",
+      "kit": "collective-correlation/collective-kit.zip",
+      "license_files": [
+        "collective-correlation/LICENSE-CODE-MIT.txt",
+        "collective-correlation/LICENSE-CONTENT-CC-BY-4.0.txt"
+      ],
+      "license_note": "プログラム部分はMIT、著者の説明文・図・合成データはCC BY 4.0。詳細はREADME。",
+      "article": "https://qiita.com/Seine_A_Shintani/items/fff5afb9a6817d542d3a"
+    },
+    {
+      "id": "quantum-bit-order",
+      "title": "量子ビット順序チェッカー",
+      "category": "量子計算",
+      "description": "測定先と表示規約を指定して、CSVの励起率・同時励起率を検算する。",
+      "entry": "quantum-bit-order/bit_order_lab.html",
+      "route": "quantum-bit-order/bit_order_lab.html",
+      "readme": "quantum-bit-order/README.md",
+      "code": "quantum-bit-order/code/bit_audit.py",
+      "kit": null,
+      "license_files": [
+        "quantum-bit-order/LICENSE-MIT.txt",
+        "quantum-bit-order/LICENSE-DATA.txt"
+      ],
+      "license_note": "HTML・Python・READMEはMIT。例題CSV・結果JSON・独自図等は個別のデータライセンスを参照。",
+      "article": "https://qiita.com/Seine_A_Shintani/items/65eb52ee99ebe5000188"
+    }
+  ]
+}

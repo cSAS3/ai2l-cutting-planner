@@ -1,0 +1,305 @@
+{
+  "repo": "cSAS3/ai2l-cutting-planner",
+  "commit": "00edb43e0d5fad51d260a920483f9d429260ee48",
+  "tree": "278360294751d0af80a5362ab355fadb5220e34e",
+  "date": "2026-12-09",
+  "source": "GitHub REST git tree recursive; truncated=false",
+  "files": {
+    "LICENSE": {
+      "sha": "b8633eccc44faf1b7eb518b7057e45687d2fbb47",
+      "size": 1062
+    },
+    "README.md": {
+      "sha": "9ce67c284946b404f6778a40dadff844b75b9284",
+      "size": 1609
+    },
+    "collective-correlation/LICENSE-CODE-MIT.txt": {
+      "sha": "ef481841a13a45271e4d0778049448571b4f02a6",
+      "size": 1092
+    },
+    "collective-correlation/LICENSE-CONTENT-CC-BY-4.0.txt": {
+      "sha": "20b94a4b49b829c4892a8b9d9fbc4b6eef971319",
+      "size": 954
+    },
+    "collective-correlation/README.md": {
+      "sha": "cf39b462f2727b1dce246a0fdfe0c75ea1f182a0",
+      "size": 4859
+    },
+    "collective-correlation/code/model.py": {
+      "sha": "cc244eae9643256a73e92d1ccb5b19d9e44455e2",
+      "size": 1254
+    },
+    "collective-correlation/code/quickstart.py": {
+      "sha": "9d6f48577d01504d5c986f8144b41d4308a42e72",
+      "size": 331
+    },
+    "collective-correlation/code/reproduce.py": {
+      "sha": "f3fcd645705c9d974999639f91910ba658adb444",
+      "size": 13827
+    },
+    "collective-correlation/code/test_model.py": {
+      "sha": "cdc1b7a5f02338aeda57324fb5843fe95a15a00d",
+      "size": 2031
+    },
+    "collective-correlation/collective-kit.zip": {
+      "sha": "8be67e5705e6530201472d962d7e8b3367f57ae6",
+      "size": 1678719
+    },
+    "collective-correlation/data/counts_N100_rho0.01.npz": {
+      "sha": "96a94ff6edc4b0f0814aad120816a8c4b864e09e",
+      "size": 63858
+    },
+    "collective-correlation/data/counts_N100_rho0.1.npz": {
+      "sha": "b33978570a5b50539ef345ae6a3c6fbd6a66f3e7",
+      "size": 70244
+    },
+    "collective-correlation/data/counts_N100_rho0.npz": {
+      "sha": "29ac969b5fe72b81e78610ba9aa9f86d7a9ef208",
+      "size": 47515
+    },
+    "collective-correlation/data/phase_summary.csv": {
+      "sha": "9a62201afd7d48cf633bfd7a0740a68829a70560",
+      "size": 332
+    },
+    "collective-correlation/data/phase_trace.npz": {
+      "sha": "c27f00e8e5f2cead2f26cf8eebdf576d1fabe5a7",
+      "size": 24786
+    },
+    "collective-correlation/data/scaling.csv": {
+      "sha": "7c816fab949b4e4915e6b4d3dcd0e95ba8430517",
+      "size": 2293
+    },
+    "collective-correlation/data/snapshots_N100.npz": {
+      "sha": "8c30b889fd9ccabc01369ec3786537749516832e",
+      "size": 4911
+    },
+    "collective-correlation/data/unit_checks.csv": {
+      "sha": "383b8ac946d222bad86a7d3d7d2cccabc7361fd8",
+      "size": 327
+    },
+    "collective-correlation/figures/01_same_parts.png": {
+      "sha": "e94024c6cb91e1a71d2e2d77bb48148854680c2b",
+      "size": 189846
+    },
+    "collective-correlation/figures/02_distribution_scaling.png": {
+      "sha": "2c945f883f896003183b031f98ba627fe0038cd5",
+      "size": 182904
+    },
+    "collective-correlation/figures/03_phase.png": {
+      "sha": "37ff20212f0018f3354b1390ba01a2ec9fabe042",
+      "size": 229229
+    },
+    "collective-correlation/figures/04_research_bridge.png": {
+      "sha": "101874273ec7e016ee3ca0c5b1fce4d6ee80695c",
+      "size": 75313
+    },
+    "collective-correlation/figures/05_collective.gif": {
+      "sha": "8504090c04e6eb66286453aa13d49e0d1cab861e",
+      "size": 816387
+    },
+    "collective-correlation/figures/05_collective_still.png": {
+      "sha": "1c9934ae5045ba199095118af545c27f4a968f64",
+      "size": 46831
+    },
+    "collective-correlation/index.html": {
+      "sha": "ebb6b3d1fcd8ba2e0c9e64ce038292335e09f1ea",
+      "size": 17535
+    },
+    "collective-correlation/requirements.txt": {
+      "sha": "b0dfeede175972aa660ef5c15c548e7208f31463",
+      "size": 51
+    },
+    "cutting_planner.html": {
+      "sha": "dce18891f5829f8c006243687424bac80390c61a",
+      "size": 17045
+    },
+    "quantum-bit-order/LICENSE-DATA.txt": {
+      "sha": "a775c0eb5f8662fd6a8cdc5ee3b907347bbf5e8f",
+      "size": 761
+    },
+    "quantum-bit-order/LICENSE-MIT.txt": {
+      "sha": "c545211869ce3b8b179d1d87059c61f7f0383ccd",
+      "size": 1083
+    },
+    "quantum-bit-order/README.md": {
+      "sha": "54a58b5e74c9e689b7bb347e32d13431c275f981",
+      "size": 4267
+    },
+    "quantum-bit-order/bit_order_lab.html": {
+      "sha": "bf92b19642904eddffc779b2aa4864ef3d05654b",
+      "size": 14709
+    },
+    "quantum-bit-order/code/bit_audit.py": {
+      "sha": "83e0458a03aa3731e0a5dc6bdada763ada993f98",
+      "size": 4134
+    },
+    "quantum-bit-order/code/make_figures.py": {
+      "sha": "637192595eefbca42625277587c4baeaf0f73a34",
+      "size": 3198
+    },
+    "quantum-bit-order/code/qiskit_demo.py": {
+      "sha": "1083181dc4e71cf8fac7f78628be208dae4e6eb9",
+      "size": 1803
+    },
+    "quantum-bit-order/code/test_bit_audit.py": {
+      "sha": "65eb77b42408251d44edd90b562022e34bd2663f",
+      "size": 3111
+    },
+    "quantum-bit-order/code/test_browser.py": {
+      "sha": "c4372d349f4bdff309abeaea7de4db2ff61698d4",
+      "size": 3404
+    },
+    "quantum-bit-order/code/test_file_input.py": {
+      "sha": "da314881f99b8a08e4d6a311df1b60d9aabe4d6e",
+      "size": 4644
+    },
+    "quantum-bit-order/data/demo_counts.csv": {
+      "sha": "1c12ad4a62557c4ccb4c75da4a1827445cc4d17b",
+      "size": 54
+    },
+    "quantum-bit-order/figures/01_mapping.png": {
+      "sha": "3c8451041af3304790d48c1c05cf8d4301cf2efc",
+      "size": 64867
+    },
+    "quantum-bit-order/figures/02_permuted.png": {
+      "sha": "a622e89d717834d0629d7014bc1b05e87b768906",
+      "size": 62165
+    },
+    "quantum-bit-order/figures/03_wrong_read.png": {
+      "sha": "34cdbafb881b53bc232f26043fa289800922eee3",
+      "size": 91600
+    },
+    "quantum-bit-order/figures/04_onehot.gif": {
+      "sha": "ca248d5a9c6c894b1f73eb0e85ef6a6c809d7ecb",
+      "size": 116924
+    },
+    "quantum-bit-order/figures/05_tool_preview.png": {
+      "sha": "76e33d962dbd9520a50e462758df74eb1ca9b22b",
+      "size": 118014
+    },
+    "quantum-bit-order/verification/demo_correct.json": {
+      "sha": "aa1841570b03da88ee7332218fd9049a5778110a",
+      "size": 454
+    },
+    "quantum-bit-order/verification/demo_wrong.json": {
+      "sha": "5a6dec1f3ddb93ac64ed52a8f50c14d14d8dd5ac",
+      "size": 454
+    },
+    "quantum-bloch/index.html": {
+      "sha": "5a14834e122970bd6ce9269917f3ec94cd946783",
+      "size": 12422
+    },
+    "quantum-bloch/qiskit_demo.py": {
+      "sha": "5ad89bb4d40c5a82acf64a32629faf6582e9da28",
+      "size": 1666
+    },
+    "quantum-bloch/requirements.txt": {
+      "sha": "9b6137851230c85e98a58b7d1bebc64e3c78bad3",
+      "size": 27
+    },
+    "subpixel-localization/LICENSE-DATA.txt": {
+      "sha": "98538c788514f53a56e3d47fed753a9b85361374",
+      "size": 927
+    },
+    "subpixel-localization/LICENSE-MIT.txt": {
+      "sha": "4d0702e69e1dac91b1c04653f57e86afb7e19d40",
+      "size": 1082
+    },
+    "subpixel-localization/README.md": {
+      "sha": "a68d982e60481014c4a8d53a2e213d2f8a126dc3",
+      "size": 4035
+    },
+    "subpixel-localization/code/make_figures.py": {
+      "sha": "b728e920add6490bd2132406bccfe290c8e368ce",
+      "size": 7764
+    },
+    "subpixel-localization/code/quick_demo.py": {
+      "sha": "10dd4b87cff7667ec53a9ea9ffebae1066474de1",
+      "size": 410
+    },
+    "subpixel-localization/code/run_experiments.py": {
+      "sha": "595d5549c1961d8164d4d7c28ff9d4b9b0ad51a8",
+      "size": 4869
+    },
+    "subpixel-localization/code/subpixel.py": {
+      "sha": "da46a3ec62d0a303dda7bbecc636fea747aba1a1",
+      "size": 1325
+    },
+    "subpixel-localization/data/benchmark_counts.npz": {
+      "sha": "ab06ce3c58ee806c89c76fa310e6d6ead02da7bc",
+      "size": 39966
+    },
+    "subpixel-localization/data/frame000_counts.png": {
+      "sha": "0c63de22129a8461acedfea223313cf69e4565ca",
+      "size": 185
+    },
+    "subpixel-localization/data/line_video_raw.npz": {
+      "sha": "6d5d9c833fdf5f983532843ff65f6e2e3dbb8f4e",
+      "size": 9073
+    },
+    "subpixel-localization/data/noise_free.csv": {
+      "sha": "105daaefff279b8862c11352ac5a3c3eddd90bb3",
+      "size": 16687
+    },
+    "subpixel-localization/data/paired_shift.csv": {
+      "sha": "ea50ca0c0a76be1f1be4a0abef2dc673f078a971",
+      "size": 39360
+    },
+    "subpixel-localization/data/summary.csv": {
+      "sha": "30fbf159682d421100d2c475d8a21894e8f5769b",
+      "size": 3214
+    },
+    "subpixel-localization/data/synthetic_line_preview.mp4": {
+      "sha": "9749143eeffb69adf17a4af19e54c4b5fd4ca561",
+      "size": 40088
+    },
+    "subpixel-localization/data/trials.csv": {
+      "sha": "ca9e9b02cfcf9e999ddf3066a8026278fae0c422",
+      "size": 137677
+    },
+    "subpixel-localization/data/video_tracking.csv": {
+      "sha": "d14c024e840e751e4681a1275f27f250ffa4e8cb",
+      "size": 5339
+    },
+    "subpixel-localization/figures/01_same_pixel.png": {
+      "sha": "bb89fd3b398d2f1e5e8805a70b901dd0b6c89c94",
+      "size": 75925
+    },
+    "subpixel-localization/figures/02_noiseless.png": {
+      "sha": "336142ec151a2688f0b0857400cdc8a5d30ee456",
+      "size": 109753
+    },
+    "subpixel-localization/figures/03_conditions.png": {
+      "sha": "0a685fc4410d9668a9223a1b12ecc4149b115ef9",
+      "size": 93894
+    },
+    "subpixel-localization/figures/04_shift.png": {
+      "sha": "ae14d8c542d26e096409032f37ddb8499b32774e",
+      "size": 57592
+    },
+    "subpixel-localization/figures/05_tracking.png": {
+      "sha": "09214c70e1aa0ac4fdcd313c3ffdfb83ef681639",
+      "size": 130548
+    },
+    "subpixel-localization/figures/06_motion.gif": {
+      "sha": "7127e16052573a6e27628aaca7f971bb46986be9",
+      "size": 1422954
+    },
+    "subpixel-localization/index.html": {
+      "sha": "9ebd74dfa9c56197413fcc5d190aa0eb1534d680",
+      "size": 12797
+    },
+    "subpixel-localization/requirements.txt": {
+      "sha": "8ab3abb402fcf606689f7f1a74dbfc25e26e25a7",
+      "size": 65
+    },
+    "subpixel-localization/subpixel-kit.zip": {
+      "sha": "426b1b332253c2ca70aa34463ae6214074c52ca0",
+      "size": 2006728
+    },
+    "subpixel-localization/verification/python_results.json": {
+      "sha": "231966da5fe357bb47f4b23a1d00b42c839807c8",
+      "size": 1082
+    }
+  }
+}
